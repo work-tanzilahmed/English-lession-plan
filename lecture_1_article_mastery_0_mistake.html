@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lecture 1: Article Mastery (0-Mistake)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --surface-subtle: #f1efe9;
+      --border: #e5e2dc;
+      --border-strong: #d4d0c8;
+      --text: #1c1917;
+      --text-secondary: #57534e;
+      --text-muted: #78716c;
+      --accent: #1c1917;
+      --accent-text: #ffffff;
+      --done: #2f6f4e;
+      --done-bg: #eef5f1;
+      --done-border: #c5dfd0;
+      --warn: #8c4a32;
+      --warn-bg: #faf3f0;
+      --warn-border: #ebd4cc;
+      --radius: 14px;
+    }
+
+    html.dark {
+      --bg: #111110;
+      --surface: #191918;
+      --surface-subtle: #222220;
+      --border: #2c2b28;
+      --border-strong: #3d3c38;
+      --text: #f3f2ef;
+      --text-secondary: #b5b2aa;
+      --text-muted: #8a877f;
+      --accent: #f3f2ef;
+      --accent-text: #111110;
+      --done: #7cc49f;
+      --done-bg: rgba(47, 111, 78, 0.22);
+      --done-border: rgba(124, 196, 159, 0.35);
+      --warn: #e09a82;
+      --warn-bg: rgba(140, 74, 50, 0.18);
+      --warn-border: rgba(224, 154, 130, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hind Siliguri", "Inter", -apple-system, BlinkMacSystemFont, "Noto Sans Bengali", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 246, 243, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    html.dark .header {
+      background: rgba(17, 17, 16, 0.92);
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      min-width: 0;
+    }
+    .brand-eyebrow {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+    .brand-title {
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 1px 0 0;
+      line-height: 1.25;
+    }
+    .pill-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Main */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 22px 18px 80px;
+    }
+
+    /* Intro */
+    .intro {
+      margin-bottom: 20px;
+    }
+    .intro h1 {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      margin: 0 0 6px;
+    }
+    .intro p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 22px;
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .card-num {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin: 0 0 10px;
+      line-height: 1.7;
+    }
+    .formula-box {
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--accent);
+      padding: 11px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .ex-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (min-width: 520px) {
+      .ex-grid.two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .ex-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: 13.5px;
+      line-height: 1.6;
+      background: var(--bg);
+    }
+    .ex-item strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .ex-note {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Interactive Decision Flowchart */
+    .engine-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+    }
+    .engine-q {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 6px 0 12px;
+      line-height: 1.45;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .choice-btn {
+      flex: 1;
+      min-width: 110px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0 14px;
+    }
+    .choice-btn.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .engine-result {
+      background: var(--done-bg);
+      border: 1px solid var(--done-border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 4px;
+    }
+    .engine-ans {
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--done);
+      margin: 0 0 4px;
+    }
+
+    /* Trap List */
+    .trap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .trap-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .bad-line {
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: 14px;
+      color: var(--warn);
+      text-decoration: line-through;
+      text-decoration-color: rgba(140, 74, 50, 0.55);
+    }
+    .good-line {
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--done);
+    }
+    .trap-why {
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* Drill */
+    .drill-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .drill-sentence {
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin: 0 0 18px;
+    }
+    .blank-mark {
+      display: inline-block;
+      min-width: 48px;
+      text-align: center;
+      border-bottom: 2px solid var(--text);
+      padding: 0 6px;
+      margin: 0 2px;
+      color: var(--text-muted);
+    }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .opt-btn {
+      height: 48px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-btn.correct {
+      background: var(--done-bg);
+      border-color: var(--done);
+      color: var(--done);
+    }
+    .opt-btn.wrong {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .feedback-box.ok {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+    .feedback-box.bad {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    /* Passage Practice */
+    .passage-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .switch-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .switch-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .passage-text {
+      font-family: "Inter", sans-serif;
+      font-size: 15.5px;
+      line-height: 2.15;
+      color: var(--text);
+      margin: 0;
+    }
+    .p-select {
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 2px 6px;
+      margin: 0 3px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      outline: none;
+    }
+    .p-select.ok {
+      background: var(--done-bg);
+      border-color: var(--done);
+      color: var(--done);
+    }
+    .p-select.bad {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .p-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .primary-btn {
+      flex: 1;
+      height: 44px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .secondary-btn {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ans-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ans-row {
+      font-size: 13.5px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-eyebrow">Lecture 01 · English Exam Hub</div>
+        <div class="brand-title">Article Mastery (a, an, the, ×)</div>
+      </div>
+      <button type="button" class="pill-btn" id="theme-btn">Dark</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h1>০-চিন্তায় Article — ১ বার পড়ো, সারাজীবন মনে থাকবে।</h1>
+      <p>২০টা নিয়ম মুখস্থ না করে ৩ সেকেন্ডের এই একটি Trigger সিস্টেম মাথায় লক করে নাও। এক্সামে আর একটিও ভুল হবে না।</p>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="core">মূল সূত্র</button>
+      <button type="button" class="tab-btn" data-tab="traps">Traps (১০)</button>
+      <button type="button" class="tab-btn" data-tab="drill">ড্রিল (১৫)</button>
+      <button type="button" class="tab-btn" data-tab="passage">প্যাসেজ</button>
+    </nav>
+
+    <!-- TAB 1: MEMORY LOCK CORE -->
+    <section id="view-core">
+      <!-- Interactive 3-Second Trigger Engine -->
+      <div class="engine-card" id="trigger-engine"></div>
+
+      <!-- Rule 1 -->
+      <article class="card">
+        <div class="card-num">Memory Lock 01 · Sound Beats Letter</div>
+        <h2>অক্ষর নয় — উচ্চারণ শুনে <code>a</code> বা <code>an</code> বসাও</h2>
+        <p>এটাই এক্সামের সবচেয়ে পরিচিত ফাঁদ। শব্দের প্রথম অক্ষর দেখে নয়, মুখে উচ্চারণ করে প্রথম ধ্বনিটি (sound) শোনো:</p>
+        <div class="formula-box">
+          শুরুতে বাংলা <strong>‘অ / আ / ই / এ / ও’</strong> সাউন্ড → <strong>an</strong><br />
+          শুরুতে <strong>‘ইউ / ওয়া’</strong> বা ব্যঞ্জনধ্বনি → <strong>a</strong>
+        </div>
+        <div class="ex-grid two">
+          <div class="ex-item">
+            <strong>a</strong> university · <strong>a</strong> European
+            <span class="ex-note">উচ্চারণ ‘ইউ’ (consonant sound)</span>
+          </div>
+          <div class="ex-item">
+            <strong>a</strong> one-taka note · <strong>a</strong> one-eyed man
+            <span class="ex-note">উচ্চারণ ‘ওয়া’ (consonant sound)</span>
+          </div>
+          <div class="ex-item">
+            <strong>an</strong> honest man · <strong>an</strong> hour
+            <span class="ex-note">‘h’ নীরব → উচ্চারণ ‘অ / আ’</span>
+          </div>
+          <div class="ex-item">
+            <strong>an</strong> M.A. · <strong>an</strong> F.R.C.S. · <strong>an</strong> S.S.C.
+            <span class="ex-note">‘এম/এফ/এস’ → শুরুতে ‘এ’ সাউন্ড</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Rule 2 -->
+      <article class="card">
+        <div class="card-num">Memory Lock 02 · Shared Knowledge</div>
+        <h2>শ্রোতা আগে থেকে চিনলেই <code>the</code></h2>
+        <p>নিজেকে ১টি প্রশ্ন করো: <strong>“আমি কোনটার কথা বলছি, পাঠক কি তা চেনে?”</strong> উত্তর হ্যাঁ হলেই চোখ বন্ধ করে <strong>the</strong>:</p>
+        <div class="ex-grid">
+          <div class="ex-item">
+            <strong>১ম বার নতুন → পরের বার নির্দিষ্ট:</strong> I saw <strong>a</strong> bird. <strong>The</strong> bird was singing.
+          </div>
+          <div class="ex-item">
+            <strong>পৃথিবীতে একটাই আছে:</strong> <strong>the</strong> sun, <strong>the</strong> moon, <strong>the</strong> earth, <strong>the</strong> sky।
+          </div>
+          <div class="ex-item">
+            <strong>Superlative ও Ordinal সংখ্যা:</strong> <strong>the</strong> best, <strong>the</strong> most important, <strong>the</strong> first, <strong>the</strong> second।
+          </div>
+          <div class="ex-item">
+            <strong>of দিয়ে নির্দিষ্ট করা Noun:</strong> <strong>the</strong> water <em>of</em> this glass · <strong>the</strong> kindness <em>of</em> Mohsin।
+          </div>
+          <div class="ex-item">
+            <strong>নদী, সাগর, পর্বতমালা, পত্রিকা, ধর্মগ্রন্থ:</strong> <strong>the</strong> Padma, <strong>the</strong> Himalayas, <strong>the</strong> Daily Star, <strong>the</strong> Quran।
+          </div>
+        </div>
+      </article>
+
+      <!-- Rule 3 -->
+      <article class="card">
+        <div class="card-num">Memory Lock 03 · Zero Article (×)</div>
+        <h2>যেখানে কোনো Article-ই বসবে না (<strong>×</strong>)</h2>
+        <p>এক্সামে সবচেয়ে বেশি নম্বর কাটা যায় অযথা <code>the</code> বা <code>a</code> বসিয়ে। সাধারণভাবে বোঝালে নিচের ৭টি জায়গায় সবসময় <strong>×</strong>:</p>
+        <div class="formula-box">
+          ① <strong>গুণ বা অগণিত Noun (সাধারণ):</strong> × honesty, × truth, × water, × music<br />
+          ② <strong>ভাষা ও বিষয়:</strong> × English, × Bangla, × Physics<br />
+          ③ <strong>খেলা ও খাবার:</strong> × cricket, × football, × breakfast, × dinner<br />
+          ④ <strong>একক দেশ, শহর, মানুষের নাম:</strong> × Bangladesh, × Dhaka, × Karim<br />
+          ⑤ <strong>সমগ্র মানবজাতি / প্রকৃতি:</strong> × man is mortal, × nature<br />
+          ⑥ <strong>Plural Noun (সাধারণ অর্থে):</strong> × students should be honest<br />
+          ⑦ <strong>Possessive / Demonstrative-এর পর:</strong> my × book, this × pen
+        </div>
+        <p style="margin-top: 10px; font-size: 13.5px;">
+          <strong>ব্যতিক্রম মনে রাখো:</strong> ‘<em>United / Republic / Kingdom</em>’ থাকলে <strong>the</strong> বসে (<strong>the</strong> USA, <strong>the</strong> UK)। আর অগণিত Noun নির্দিষ্ট করলে <strong>the</strong> বসে (<strong>the</strong> honesty <em>of</em> Karim)।
+        </p>
+      </article>
+
+      <!-- Rule 4 -->
+      <article class="card">
+        <div class="card-num">Memory Lock 04 · Special Patterns</div>
+        <h2>আরও ৩টি বোনাস শর্টকাট (১০০% কমন)</h2>
+        <div class="ex-grid">
+          <div class="ex-item">
+            <strong>the + Adjective = পুরো জাতি/শ্রেণি:</strong> <strong>the</strong> poor (গরিবরা), <strong>the</strong> rich (ধনীরা), <strong>the</strong> blind।
+          </div>
+          <div class="ex-item">
+            <strong>একক Adjective হলে ×:</strong> He is <strong>×</strong> honest. কিন্তু পরে Noun থাকলে → He is <strong>an</strong> honest man।
+          </div>
+          <div class="ex-item">
+            <strong>সমানুপাতিক ‘যত…তত’:</strong> <strong>The</strong> more you read, <strong>the</strong> more you learn।
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: 10 EXAM TRAPS -->
+    <section id="view-traps" class="hidden"></section>
+
+    <!-- TAB 3: 0-THINK DRILL -->
+    <section id="view-drill" class="hidden"></section>
+
+    <!-- TAB 4: BOARD PASSAGE PRACTICE -->
+    <section id="view-passage" class="hidden"></section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA
+    // =========================================================================
+    const TRAPS = [
+      { bad: "He reads in an university.", good: "He reads in a university.", why: "‘University’-এর উচ্চারণ ‘ইউ’ (consonant sound), তাই অক্ষর u হলেও বসবে a।" },
+      { bad: "She is a M.A. in English.", good: "She is an M.A. in English.", why: "M উচ্চারণ করতে শুরুতে ‘এ’ (vowel sound) আসে, তাই an।" },
+      { bad: "Wait here for a hour.", good: "Wait here for an hour.", why: "‘hour’-এ h উচ্চারিত হয় না, শুরু হয় ‘আ’ দিয়ে → an।" },
+      { bad: "The honesty is the best policy.", good: "× Honesty is the best policy.", why: "সাধারণভাবে যেকোনো গুণ বা abstract noun-এর আগে Article বসে না (×)।" },
+      { bad: "× Honesty of Rahim is known to all.", good: "The honesty of Rahim is known to all.", why: "‘of Rahim’ দিয়ে নির্দিষ্ট করে দেওয়া হয়েছে, তাই এখানে অবশ্যই the বসবে।" },
+      { bad: "I can speak the English well.", good: "I can speak × English well.", why: "ভাষার নামের আগে Article বসে না (কিন্তু ‘the English’ বললে ইংরেজ জাতি বোঝায়)।" },
+      { bad: "He gave me an one-taka note.", good: "He gave me a one-taka note.", why: "‘one’-এর উচ্চারণ ‘ওয়া’ (consonant sound), তাই a।" },
+      { bad: "He is an honest.", good: "He is × honest.", why: "শুধু Adjective থাকলে কোনো Article বসে না। Noun থাকলে তবেই ‘an honest man’।" },
+      { bad: "A rich are not always happy.", good: "The rich are not always happy.", why: "the + Adjective দিয়ে সমগ্র শ্রেণিকে বোঝানো হয় (verb ও plural হয়)।" },
+      { bad: "I went to the Bangladesh last year.", good: "I went to × Bangladesh last year.", why: "সাধারণ দেশের নামের আগে ×। কেবল USA/UK/UAE-এর মতো সমষ্টিগত নামের আগে the।" }
+    ];
+
+    const DRILLS = [
+      { s: "Mr. Karim is ___ honest businessman.", ans: "an", opts: ["a", "an", "the", "×"], why: "‘honest’-এ h নীরব (‘অনেস্ট’ = vowel sound), এবং পরে singular noun (businessman) আছে।" },
+      { s: "___ honesty of our teacher inspired everyone.", ans: "the", opts: ["a", "an", "the", "×"], why: "‘of our teacher’ দিয়ে নির্দিষ্ট করা হয়েছে, তাই the।" },
+      { s: "She wants to study at ___ university abroad.", ans: "a", opts: ["a", "an", "the", "×"], why: "উচ্চারণ ‘ইউ’ (consonant sound) → তাই a।" },
+      { s: "___ English is an international language.", ans: "×", opts: ["a", "an", "the", "×"], why: "ভাষার নামের আগে কোনো Article বসে না (×)।" },
+      { s: "My brother is ___ B.A. from Dhaka University.", ans: "a", opts: ["a", "an", "the", "×"], why: "B উচ্চারণে শুরুতে ‘ব’ (consonant sound) → তাই a।" },
+      { s: "He is ___ M.B.B.S. doctor.", ans: "an", opts: ["a", "an", "the", "×"], why: "M উচ্চারণে শুরুতে ‘এ’ (vowel sound) → তাই an।" },
+      { s: "We should always help ___ poor.", ans: "the", opts: ["a", "an", "the", "×"], why: "the + Adjective (poor) = পুরো গরিব শ্রেণিকে বোঝায়।" },
+      { s: "___ sun rises in the east.", ans: "the", opts: ["a", "an", "the", "×"], why: "পৃথিবীতে একটাই জিনিস (unique object) → সবসময় the।" },
+      { s: "He gave the beggar ___ one-taka note.", ans: "a", opts: ["a", "an", "the", "×"], why: "‘one’-এর উচ্চারণ ‘ওয়া’ (consonant sound) → তাই a।" },
+      { s: "We play ___ cricket every Friday.", ans: "×", opts: ["a", "an", "the", "×"], why: "খেলার নামের আগে কোনো Article বসে না (×)।" },
+      { s: "I have never visited ___ USA.", ans: "the", opts: ["a", "an", "the", "×"], why: "‘United’ যুক্ত দেশের নামের আগে অবশ্যই the বসে।" },
+      { s: "She is ___ very intelligent girl.", ans: "a", opts: ["a", "an", "the", "×"], why: "blank-এর ঠিক পরের শব্দ ‘very’ (consonant sound) দেখে a বসবে।" },
+      { s: "___ more you practice, the faster you learn.", ans: "the", opts: ["a", "an", "the", "×"], why: "‘যত…তত’ সমানুপাতিক কাঠামোতে উভয় পাশে the বসে।" },
+      { s: "They had ___ breakfast at 8 AM.", ans: "×", opts: ["a", "an", "the", "×"], why: "সাধারণ খাবারের (breakfast/lunch/dinner) নামের আগে ×।" },
+      { s: "He is truly ___ generous.", ans: "×", opts: ["a", "an", "the", "×"], why: "শুধু Adjective (কোনো Noun নেই) → Article বসবে না (×)।" }
+    ];
+
+    const PASSAGES = [
+      {
+        title: "Passage 1: Patriotism & Honesty",
+        segments: [
+          "Patriotism is ", { b: 0, ans: "a", why: "singular noun (noble virtue), ‘n’ consonant sound।" },
+          " noble virtue. It inspires ", { b: 1, ans: "a", why: "যেকোনো একজন মানুষ (সাধারণ অর্থে singular countable noun)।" },
+          " man to shed the last drop of blood to defend ", { b: 2, ans: "the", why: "‘of his country’ দিয়ে নির্দিষ্ট করা হয়েছে।" },
+          " freedom of his country. ", { b: 3, ans: "a", why: "অনির্দিষ্ট যেকোনো দেশপ্রেমিক (প্যাসেজে প্রথম উল্লেখ)।" },
+          " patriot is respected everywhere. Even ", { b: 4, ans: "×", why: "Abstract noun (honesty) সাধারণভাবে ব্যবহৃত হয়েছে।" },
+          " honesty is closely linked with it. In fact, ", { b: 5, ans: "the", why: "‘honesty of a true patriot’ → নির্দিষ্ট করা হয়েছে।" },
+          " honesty of a true patriot helps ", { b: 6, ans: "the", why: "‘the nation’ → নির্দিষ্ট জাতি/নিজের দেশ।" },
+          " nation progress. Every student should learn ", { b: 7, ans: "×", why: "এখানে ‘history’ সাধারণ অর্থে, অথবা ‘the’ হলে নির্দিষ্ট।" },
+          " history from ", { b: 8, ans: "an", why: "‘early’ শব্দের শুরুতে vowel sound (‘আর্লি’)।" },
+          " early age and work for ", { b: 9, ans: "the", why: "‘of Bangladesh’ দিয়ে নির্দিষ্ট করা হয়েছে।" },
+          " betterment of Bangladesh."
+        ]
+      },
+      {
+        title: "Passage 2: A Visit to a Village",
+        segments: [
+          "Last month I went to ", { b: 0, ans: "a", why: "প্রথমবার গ্রামের উল্লেখ (অনির্দিষ্ট)।" },
+          " village with my cousin. ", { b: 1, ans: "the", why: "একই গ্রাম দ্বিতীয়বার উল্লেখ (এখন পাঠক চেনে)।" },
+          " village was very calm and green. My uncle is ", { b: 2, ans: "an", why: "‘honest’ → h নীরব (‘অ’ vowel sound)।" },
+          " honest farmer who never misses ", { b: 3, ans: "×", why: "খাবারের নামের আগে Article বসে না (×)।" },
+          " lunch on time. In the morning we saw ", { b: 4, ans: "the", why: "পৃথিবীতে একটাই সূর্য (unique object)।" },
+          " sun rising over ", { b: 5, ans: "the", why: "নদীর নামের আগে সবসময় the বসে।" },
+          " Padma. He told us that ", { b: 6, ans: "×", why: "সাধারণভাবে প্রকৃতি (nature) → Article বসে না।" },
+          " nature teaches us patience. Nearby there was ", { b: 7, ans: "a", why: "‘university’ → উচ্চারণ ‘ইউ’ (consonant sound)।" },
+          " university where ", { b: 8, ans: "the", why: "the + Adjective (poor) = গরিব শিক্ষার্থীরা/শ্রেণি, বা সাধারণ অর্থে নির্দিষ্ট।" },
+          " poor could study free. It was truly ", { b: 9, ans: "an", why: "‘unforgettable’ → vowel sound (‘আ’)।" },
+          " unforgettable trip."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let state = {
+      tab: "core",
+      dark: false,
+      // Trigger engine step: 0=start, 1=known?, 2=sound?, or result string
+      engineStep: 0,
+      engineResult: null,
+      // Drill
+      drillIdx: 0,
+      drillScore: 0,
+      drillStreak: 0,
+      drillPicked: null,
+      // Passage
+      passageIdx: 0,
+      passageAnswers: {},
+      passageChecked: false
+    };
+
+    try {
+      const savedDark = localStorage.getItem("lecture1_dark");
+      if (savedDark === "1") state.dark = true;
+    } catch (e) {}
+
+    // =========================================================================
+    // RENDER: CHROME & TABS
+    // =========================================================================
+    function renderChrome() {
+      document.documentElement.classList.toggle("dark", state.dark);
+      document.getElementById("theme-btn").textContent = state.dark ? "Light" : "Dark";
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.tab);
+      });
+      ["core", "traps", "drill", "passage"].forEach(id => {
+        document.getElementById(`view-${id}`).classList.toggle("hidden", state.tab !== id);
+      });
+    }
+
+    // =========================================================================
+    // RENDER: 3-SECOND TRIGGER ENGINE
+    // =========================================================================
+    function renderEngine() {
+      const box = document.getElementById("trigger-engine");
+      if (state.engineResult) {
+        box.innerHTML = `
+          <div class="card-num">৩-সেকেন্ড ফলাফল</div>
+          <div class="engine-result">
+            <div class="engine-ans">${state.engineResult.ans}</div>
+            <p style="margin: 0; font-size: 13.5px; color: var(--text-secondary);">${state.engineResult.why}</p>
+          </div>
+          <div class="btn-row" style="margin-top: 12px;">
+            <button type="button" class="choice-btn primary" data-eng="reset">আরেকটি শব্দ টেস্ট করো</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.engineStep === 0) {
+        box.innerHTML = `
+          <div class="card-num">Interactive · ৩-সেকেন্ড সিদ্ধান্ত মেশিন</div>
+          <div class="engine-q">১. শব্দটি কি নির্দিষ্ট করে বোঝানো হয়েছে, নাকি পাঠক আগে থেকেই চেনে? (যেমন: <em>the sun</em>, ২য় বার উল্লেখ, <em>of...</em>)</div>
+          <div class="btn-row">
+            <button type="button" class="choice-btn primary" data-eng="known-yes">হ্যাঁ, নির্দিষ্ট / চেনে</button>
+            <button type="button" class="choice-btn" data-eng="known-no">না, সাধারণ / নতুন</button>
+          </div>
+        `;
+      } else if (state.engineStep === 1) {
+        box.innerHTML = `
+          <div class="card-num">ধাপ ২ / ৩</div>
+          <div class="engine-q">২. এটি কি <strong>১টি মাত্র গণনাযোগ্য (Singular Countable)</strong> Noun?</div>
+          <div class="btn-row">
+            <button type="button" class="choice-btn primary" data-eng="count-yes">হ্যাঁ, ১টি জিনিস</button>
+            <button type="button" class="choice-btn" data-eng="count-no">না (Plural / অগণিত / গুণ / ভাষা / নাম)</button>
+          </div>
+        `;
+      } else if (state.engineStep === 2) {
+        box.innerHTML = `
+          <div class="card-num">ধাপ ৩ / ৩</div>
+          <div class="engine-q">৩. ঠিক পরের শব্দটি মুখে বলো — শুরুতে কি <strong>Vowel Sound (অ/আ/ই/এ/ও)</strong> শোনা যায়?</div>
+          <div class="btn-row">
+            <button type="button" class="choice-btn primary" data-eng="sound-vowel">হ্যাঁ, Vowel সাউন্ড</button>
+            <button type="button" class="choice-btn" data-eng="sound-cons">না (ইউ / ওয়া / ব্যঞ্জন)</button>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // RENDER: TRAPS
+    // =========================================================================
+    function renderTraps() {
+      const box = document.getElementById("view-traps");
+      box.innerHTML = `
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 0 0 14px;">
+          এক্সামে যে ১০টি জায়গায় ৯০% শিক্ষার্থী ভুল করে — শুধু এগুলো চোখ বুলিয়ে নিলে আর ফাঁদে পড়বে না:
+        </p>
+        ${TRAPS.map((t, i) => `
+          <div class="trap-card">
+            <div class="card-num">Trap ${String(i + 1).padStart(2, "0")}</div>
+            <div class="trap-pair">
+              <div class="bad-line">✗ ${t.bad}</div>
+              <div class="good-line">✓ ${t.good}</div>
+            </div>
+            <p class="trap-why">${t.why}</p>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    // =========================================================================
+    // RENDER: 0-THINK DRILL
+    // =========================================================================
+    function renderDrill() {
+      const box = document.getElementById("view-drill");
+      if (state.drillIdx >= DRILLS.length) {
+        const pct = Math.round((state.drillScore / DRILLS.length) * 100);
+        box.innerHTML = `
+          <div class="card" style="text-align: center; padding: 32px 20px;">
+            <div class="card-num">ড্রিল সম্পন্ন</div>
+            <h2 style="font-size: 28px; margin: 6px 0;">${state.drillScore} / ${DRILLS.length} (${pct}%)</h2>
+            <p style="max-width: 40ch; margin: 0 auto 18px;">
+              ${pct >= 90 ? "অসাধারণ! তোমার Article-এর ০-চিন্তা রিফ্লেক্স একদম লক হয়ে গেছে।" : "দারুণ চেষ্টা! ভুল হওয়া নিয়মগুলো Traps ট্যাব থেকে আরেকবার দেখে নাও।"}
+            </p>
+            <div class="btn-row" style="justify-content: center;">
+              <button type="button" class="choice-btn primary" id="drill-restart" style="max-width: 200px;">আবার খেলো</button>
+              <button type="button" class="choice-btn" data-goto-tab="passage" style="max-width: 200px;">প্যাসেজ টেস্ট →</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const d = DRILLS[state.drillIdx];
+      const pct = Math.round((state.drillIdx / DRILLS.length) * 100);
+      const answered = state.drillPicked !== null;
+      const shownSentence = d.s.replace("___", `<span class="blank-mark">${answered ? d.ans : "&nbsp;&nbsp;&nbsp;"}</span>`);
+
+      box.innerHTML = `
+        <div class="card">
+          <div class="drill-meta">
+            <span>প্রশ্ন ${state.drillIdx + 1} / ${DRILLS.length}</span>
+            <span>সঠিক: ${state.drillScore} · Streak: ${state.drillStreak}</span>
+          </div>
+          <div class="track"><div class="fill" style="width: ${pct}%"></div></div>
+          <div class="drill-sentence">${shownSentence}</div>
+          <div class="opt-grid">
+            ${d.opts.map(opt => {
+              let cls = "opt-btn";
+              if (answered) {
+                if (opt === d.ans) cls += " correct";
+                else if (opt === state.drillPicked) cls += " wrong";
+              }
+              return `<button type="button" class="${cls}" data-drill-opt="${opt}" ${answered ? "disabled" : ""}>${opt}</button>`;
+            }).join("")}
+          </div>
+          ${answered ? `
+            <div class="feedback-box ${state.drillPicked === d.ans ? "ok" : "bad"}">
+              <strong>${state.drillPicked === d.ans ? "✓ একদম সঠিক!" : `✗ সঠিক উত্তর: ${d.ans}`}</strong><br />
+              ${d.why}
+            </div>
+            <div style="margin-top: 14px;">
+              <button type="button" class="primary-btn" id="drill-next" style="width: 100%;">
+                ${state.drillIdx + 1 < DRILLS.length ? "পরের প্রশ্ন →" : "ফলাফল দেখো →"}
+              </button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER: PASSAGE PRACTICE
+    // =========================================================================
+    function renderPassage() {
+      const box = document.getElementById("view-passage");
+      const p = PASSAGES[state.passageIdx];
+      const blanks = p.segments.filter(seg => typeof seg === "object");
+
+      let score = 0;
+      if (state.passageChecked) {
+        blanks.forEach(bl => {
+          if (state.passageAnswers[bl.b] === bl.ans) score += 1;
+        });
+      }
+
+      const inlineHtml = p.segments.map(seg => {
+        if (typeof seg === "string") return seg;
+        const val = state.passageAnswers[seg.b] || "";
+        let cls = "p-select";
+        if (state.passageChecked) {
+          cls += val === seg.ans ? " ok" : " bad";
+        }
+        return `
+          <select class="${cls}" data-blank="${seg.b}" ${state.passageChecked ? "disabled" : ""}>
+            <option value="" ${val === "" ? "selected" : ""}>(${seg.b + 1})</option>
+            <option value="a" ${val === "a" ? "selected" : ""}>a</option>
+            <option value="an" ${val === "an" ? "selected" : ""}>an</option>
+            <option value="the" ${val === "the" ? "selected" : ""}>the</option>
+            <option value="×" ${val === "×" ? "selected" : ""}>×</option>
+          </select>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="passage-switch">
+          ${PASSAGES.map((item, i) => `
+            <button type="button" class="switch-pill ${i === state.passageIdx ? "active" : ""}" data-switch-p="${i}">
+              প্যাসেজ ${i + 1}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="card">
+          <div class="card-num">Board-Style Fill in the Blanks</div>
+          <h2>${p.title}</h2>
+          <p class="passage-text">${inlineHtml}</p>
+
+          <div class="p-actions">
+            ${!state.passageChecked ? `
+              <button type="button" class="primary-btn" id="check-passage-btn">উত্তর যাচাই করো</button>
+            ` : `
+              <button type="button" class="primary-btn" id="reset-passage-btn">আবার চেষ্টা করো (Score: ${score}/${blanks.length})</button>
+            `}
+          </div>
+
+          ${state.passageChecked ? `
+            <div class="ans-list">
+              ${blanks.map(bl => {
+                const picked = state.passageAnswers[bl.b] || "—";
+                const ok = picked === bl.ans;
+                return `
+                  <div class="ans-row" style="border-color: ${ok ? "var(--done-border)" : "var(--warn-border)"}; background: ${ok ? "var(--done-bg)" : "var(--warn-bg)"};">
+                    <strong>(${bl.b + 1}) উত্তর: ${bl.ans}</strong>
+                    ${!ok ? ` <span style="color: var(--warn);">(তোমার উত্তর: ${picked})</span>` : " ✓"}
+                    <div style="font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;">${bl.why}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderChrome();
+      if (state.tab === "core") renderEngine();
+      else if (state.tab === "traps") renderTraps();
+      else if (state.tab === "drill") renderDrill();
+      else if (state.tab === "passage") renderPassage();
+    }
+
+    // =========================================================================
+    // EVENTS
+    // =========================================================================
+    document.addEventListener("click", (e) => {
+      if (e.target.id === "theme-btn") {
+        state.dark = !state.dark;
+        try { localStorage.setItem("lecture1_dark", state.dark ? "1" : "0"); } catch (err) {}
+        renderChrome();
+        return;
+      }
+
+      const tab = e.target.closest(".tab-btn, [data-goto-tab]");
+      if (tab) {
+        state.tab = tab.dataset.tab || tab.dataset.gotoTab;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      // Trigger engine
+      const eng = e.target.closest("[data-eng]");
+      if (eng) {
+        const act = eng.dataset.eng;
+        if (act === "reset") { state.engineStep = 0; state.engineResult = null; }
+        else if (act === "known-yes") state.engineResult = { ans: "উত্তর: the", why: "নির্দিষ্ট বা পাঠকের পরিচিত হলেই সবসময় ‘the’ বসে।" };
+        else if (act === "known-no") state.engineStep = 1;
+        else if (act === "count-no") state.engineResult = { ans: "উত্তর: × (Zero Article)", why: "Plural, অগণিত, ভাষা, খেলা, খাবার বা সাধারণ গুণের নামের আগে কোনো Article বসে না।" };
+        else if (act === "count-yes") state.engineStep = 2;
+        else if (act === "sound-vowel") state.engineResult = { ans: "উত্তর: an", why: "শুরুতে Vowel সাউন্ড (অ/আ/ই/এ/ও) — যেমন an honest man, an M.A.।" };
+        else if (act === "sound-cons") state.engineResult = { ans: "উত্তর: a", why: "শুরুতে Consonant সাউন্ড (ইউ/ওয়া বা ব্যঞ্জন) — যেমন a university, a one-taka note।" };
+        renderEngine();
+        return;
+      }
+
+      // Drill
+      const dOpt = e.target.closest("[data-drill-opt]");
+      if (dOpt && state.drillPicked === null) {
+        const picked = dOpt.dataset.drillOpt;
+        state.drillPicked = picked;
+        if (picked === DRILLS[state.drillIdx].ans) {
+          state.drillScore += 1;
+          state.drillStreak += 1;
+        } else {
+          state.drillStreak = 0;
+        }
+        renderDrill();
+        return;
+      }
+      if (e.target.id === "drill-next") {
+        state.drillIdx += 1;
+        state.drillPicked = null;
+        renderDrill();
+        return;
+      }
+      if (e.target.id === "drill-restart") {
+        state.drillIdx = 0;
+        state.drillScore = 0;
+        state.drillStreak = 0;
+        state.drillPicked = null;
+        renderDrill();
+        return;
+      }
+
+      // Passage
+      const sp = e.target.closest("[data-switch-p]");
+      if (sp) {
+        state.passageIdx = Number(sp.dataset.switchP);
+        state.passageAnswers = {};
+        state.passageChecked = false;
+        renderPassage();
+        return;
+      }
+      if (e.target.id === "check-passage-btn") {
+        state.passageChecked = true;
+        renderPassage();
+        return;
+      }
+      if (e.target.id === "reset-passage-btn") {
+        state.passageAnswers = {};
+        state.passageChecked = false;
+        renderPassage();
+        return;
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      if (e.target.matches("[data-blank]")) {
+        const idx = Number(e.target.dataset.blank);
+        state.passageAnswers[idx] = e.target.value;
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
